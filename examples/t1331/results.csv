@@ -1,0 +1,5 @@
+run,msa_rows,mean_ca_plddt,ptm,tm_align_vs_exp_A,tm_align_vs_exp_B
+standard_af3_baseline,full_search,39.3,0.21,0.467,0.449
+query_plus_3_dictyota,4,90.5,0.89,0.957,0.939
+query_plus_9_native,10,91.4,0.90,0.956,0.947
+query_plus_9_native_plus_500_foldseek,510,95.3,0.92,0.946,0.948
