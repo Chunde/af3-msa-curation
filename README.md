@@ -92,6 +92,71 @@ From the reproduced case in [examples/t1331](examples/t1331/README.md):
 The large gain came from MSA curation alone. More homologs raised confidence but
 did not improve TM-align beyond the native-only alignment on this target.
 
+## What value when there is no known ground truth?
+
+Without an experimental or otherwise independent reference, you **cannot measure
+accuracy** or claim that a curated MSA produced a more correct structure. The
+skill is still useful, but its role changes from accuracy validation to
+hypothesis generation and experimental triage.
+
+### What you can legitimately measure
+
+- **Confidence:** pLDDT, pTM, ipTM, PAE/contact maps, and ranking scores.
+- **Geometry and stereochemistry:** clashes, bond geometry, Ramachandran
+  outliers, and physically plausible interfaces.
+- **Self-consistency:** whether AF3 diffusion samples and seeds converge to the
+  same fold and interface.
+- **Sensitivity to the MSA edit:** TM-align between the baseline and curated
+  predicted models; this measures how much the prediction changed, not which
+  model is right.
+- **Cross-model agreement:** comparison with an independent predictor such as
+  Boltz2, OpenFold3, or ESMFold2. Agreement is supporting evidence, not proof;
+  predictors can share biases.
+- **Orthogonal experimental constraints when available:** SAXS, crosslinks,
+  FRET, mutagenesis, binding assays, or low-resolution cryo-EM density.
+
+These are all proxies. **A confidence increase is not an accuracy increase.** In
+T1331, the 500-hit Foldseek expansion raised pLDDT to 95.3 and pTM to 0.92, but
+held-out TM-align stayed slightly below the native-only MSA (0.946 vs 0.957).
+Report confidence and accuracy separately.
+
+### Where the skill is genuinely useful
+
+- **Prioritizing difficult targets:** orphan, viral, metagenomic, or
+  non-model-organism proteins where a standard MSA may be shallow or noisy and
+  experimental follow-up is expensive.
+- **Testing a concrete MSA hypothesis:** full-length orthologs, coverage
+  filtering, or Foldseek expansion can be compared under fixed AF3 settings
+  instead of hand-waving about the alignment.
+- **Producing controlled candidates for validation:** carry two or three MSA
+  variants into cryo-EM, X-ray, crosslinking, or functional assays rather than
+  treating one confidence score as truth.
+- **Making the reasoning auditable:** the skill records baseline controls,
+  sequence provenance, template policy, seeds/samples, and failures, which is
+  useful even when the final structure remains a hypothesis.
+
+### Where it is not enough
+
+- **Well-sampled proteins where baseline AF3 is already high-confidence.** The
+  agentic workflow usually adds little there.
+- **Synthetic or de novo sequences with no natural evolutionary signal.** The
+  skill cannot mine homologs that do not exist; Foldseek hits may add noise
+  rather than useful coevolution.
+- **Proving correctness.** Without an independent reference, report a
+  hypothesis-generating result, not a validated structure or a benchmark-wide
+  accuracy gain.
+- **Large multi-chain assemblies without extra paired-MSA work.** Partner
+  balancing, true paired alignments, and symmetric assembly remain additional
+  curation steps beyond the basic single-chain workflow.
+
+Without ground truth, say **"higher confidence," "more consistent across seeds
+and independent predictors,"** or **"candidate for experimental validation"** —
+not "more accurate" or "near-experimental." The bottom line: this skill offers
+better triage, controlled hypotheses, and reproducible MSA engineering for
+targets where standard AF3 struggles, not a blanket guarantee of improved
+accuracy. See [references/validation.md](references/validation.md) for the full
+validation and reporting protocol.
+
 ## Repository layout
 
 ```text
